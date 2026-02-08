@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta name="wechat-enable-text-zoom-em" content="true">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="color-scheme" content="light dark">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="stylesheet" href="https://tuike.dbdb.vip/v/vtk.css">
+    <title>加载中...</title>
+    <script src="https://tuike.dbdb.vip/static/js/clipboard.min.js"></script>
+    <script src="http://tuike.dbdb.vip/v/vtk.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <div id="loading" class="loading">
+        </div>
+        <div id="error" class="weui-msg" style="display: none;">
+            <div id="warnning"><img src="https://tuike.dbdb.vip/static/img/warningIcon.png"></div>
+            <div class="weui-msg__text-area">
+                <h2 id="title" class="weui-msg__title">加载失败</h2>
+                <p id="desc" class="weui-msg__desc" style="line-height: normal;">请稍后重试</p>
+            </div>
+        </div>
+        <div id="captcha-container" class="verify-container" style="display: none;">
+            <h2 class="verify-title" id="captcha-title"></h2>
+            <p class="verify-beizhu" id="captcha-beizhu"></p>
+            <div class="input-group">
+                <label for="captcha-input">验证码</label>
+                <div class="captcha-group">
+                    <input type="text" id="captcha-input" placeholder="请输入验证码" maxlength="4">
+                    <img id="captcha-image" class="captcha-img" alt="验证码" onclick="refreshCaptcha()">
+                </div>
+            </div>
+            <button class="submit-btn" onclick="submitCaptcha()">提交验证</button>
+            <div id="captcha-error" class="error-msg"></div>
+        </div>
+        <div id="password-container" class="verify-container" style="display: none;">
+            <h2 class="verify-title" id="password-title"></h2>
+            <p class="verify-beizhu" id="password-beizhu"></p>
+            <div class="input-group">
+                <label for="password-input">密码</label>
+                <input type="password" id="password-input" placeholder="请输入访问密码">
+            </div>
+            <button class="submit-btn" onclick="submitPassword()">提交密码</button>
+            <div id="password-error" class="error-msg"></div>
+        </div>
+        <div id="content" style="display: none;">
+            <div id="zjy_short_title"></div>
+            <div id="zm_mixed"></div>
+            <div id="hun_dibu_title"></div>
+        </div>
+        <div id="alertModal"><span>复制成功</span></div>
+    </div>
+</body>
+
+</html>
